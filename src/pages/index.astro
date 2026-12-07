@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ProjectPreview from '../components/ProjectPreview.astro';
+import Icon from '../components/Icon.astro';
+import portrait from '../../images/tooba1.jpg';
+import { projects } from '../data/projects';
+import { profile, experience, capabilities } from '../data/profile';
+import { auctionLink, url } from '../lib/urls';
+const miniStages = [
+  { label: 'Collect', icon: 'database' as const, href: auctionLink('catalog', 'collector') },
+  { label: 'Review', icon: 'review' as const, href: auctionLink('review', 'comparison') },
+  { label: 'Approve', icon: 'approve' as const, href: auctionLink('review', 'decision') },
+];
+---
+<SiteLayout>
+  <div class="shell">
+    <section class="hero" aria-labelledby="intro-heading">
+      <div>
+        <p class="eyebrow">{profile.role}</p>
+        <h1 id="intro-heading"><span>Thoughtful systems.</span><span>Built for <em>real life.</em></span></h1>
+        <p>{profile.intro}</p>
+        <div class="hero-actions"><a class="button" href="#projects">Explore my work</a><a href={url('resume.pdf')} download="Tooba_Farooq_Resume.pdf">Résumé</a></div>
+      </div>
+      <figure class="portrait-frame"><Image class="hero-portrait" src={portrait} alt="Tooba Farooq" widths={[480, 768, 960]} sizes="(max-width:780px) 90vw, 40vw" format="webp" loading="eager" fetchpriority="high" /></figure>
+    </section>
+    <p class="current-note">Backend systems and catalog automation at <a href={url('work/auctionnow/')}>AuctionNow.</a></p>
+    <section class="section auction-feature" id="projects" aria-labelledby="auction-heading">
+      <div>
+        <h2 id="auction-heading"><a href={url('work/auctionnow/')}>AuctionNow</a></h2>
+        <p class="feature-kicker">Behind the catalog.</p>
+        <p>Source-backed product data, backend APIs and a review workflow that keeps people in control.</p>
+        <div class="feature-links"><a href={auctionLink('catalog')}>Catalog pipeline</a><a href={auctionLink('review')}>Review &amp; approval</a><a href={auctionLink('delivery')}>Delivery workflow</a></div>
+      </div>
+      <div class="mini-flow" aria-label="Explore collection, review and approval">
+        {miniStages.map((stage, index) => <><a class="mini-stage" href={stage.href}><Icon name={stage.icon}/><span>{stage.label}</span></a>{index < miniStages.length - 1 && <span class="flow-connector"><Icon name="connector" /></span>}</>)}
+      </div>
+    </section>
+    <section class="section" aria-labelledby="selected-heading">
+      <h2 id="selected-heading" class="section-heading">A few things I’ve built.</h2>
+      <div class="project-grid">{projects.slice(0, 2).map(project => <ProjectPreview project={project} />)}</div>
+      <div class="project-rows">{projects.slice(2).map(project => <a class="project-row" href={url(`projects/${project.slug}/`)}><strong>{project.title}</strong><span>{project.subtitle}</span></a>)}</div>
+    </section>
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading" class="section-heading">Where I’ve been building.</h2>
+      <div class="experience-list">
+        <details class="experience-row">
+          <summary><span class="experience-company">AuctionNow</span><span class="experience-role">Backend &amp; Data Engineering<small><span class="when-closed">Explore</span><span class="when-open">Close</span></small></span></summary>
+          <div class="experience-body"><p>My work spans catalog data pipelines, backend APIs, admin review tools and staging delivery workflows.</p><div class="inline-links"><a href={auctionLink('catalog')}>Explore the pipeline</a><a href={auctionLink('review')}>See the review flow</a><a href={auctionLink('delivery')}>See the delivery flow</a></div></div>
+        </details>
+        {experience.map(item => <details class="experience-row"><summary><span class="experience-company">{item.company}</span><span class="experience-role">{item.role}<small><span class="when-closed">Details</span><span class="when-open">Close</span></small></span></summary><div class="experience-body">{item.date && <p class="experience-date">{item.date}</p>}<p>{item.description}</p><ul>{item.details.map(detail => <li>{detail}</li>)}</ul></div></details>)}
+      </div>
+    </section>
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="about-grid">
+        <div><h2 id="about-heading">About</h2><p>I build backend systems, data pipelines and AI-powered tools, and enjoy teaching and making complex ideas more approachable through practical, hands-on work.</p></div>
+        <div class="education" id="education"><p class="eyebrow">Education</p><h3>Computer Science, LUMS</h3><p>BSc Computer Science · 2022–2026</p><div class="prior-school"><h3>The Scholars Science College</h3><p>Pre-Engineering · 2022 · 1059 / 1100</p></div></div>
+      </div>
+      <details class="capabilities" id="skills"><summary>Tools I work with</summary><div class="capability-grid">{capabilities.map(group => <div><h3>{group.title}</h3><p>{group.tools}</p></div>)}</div></details>
+    </section>
+  </div>
+</SiteLayout>

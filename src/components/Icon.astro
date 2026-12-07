@@ -1,0 +1,10 @@
+---
+import database from '@phosphor-icons/core/assets/regular/database.svg?raw';
+import review from '@phosphor-icons/core/assets/regular/file-magnifying-glass.svg?raw';
+import approve from '@phosphor-icons/core/assets/regular/check-circle.svg?raw';
+import connector from '@phosphor-icons/core/assets/regular/arrow-right.svg?raw';
+const icons = { database, review, approve, connector };
+interface Props { name: keyof typeof icons }
+const { name } = Astro.props;
+---
+<span class="icon" aria-hidden="true" set:html={icons[name]} />

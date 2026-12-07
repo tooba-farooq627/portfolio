@@ -1,0 +1,12 @@
+---
+import { url } from '../lib/urls';
+const links = [['Work', 'projects'], ['Experience', 'experience'], ['About', 'about'], ['Contact', 'contact']];
+---
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header shell">
+  <a class="wordmark" href={url()} aria-label="Tooba Farooq, home">Tooba Farooq</a>
+  <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-navigation" hidden>Menu</button>
+  <nav id="site-navigation" aria-label="Main navigation">
+    {links.map(([label, id]) => <a class:list={['nav-link', { 'nav-contact': id === 'contact' }]} href={`${url()}#${id}`}>{label}</a>)}
+  </nav>
+</header>

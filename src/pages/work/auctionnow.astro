@@ -1,0 +1,30 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ArchitectureExplorer from '../../components/ArchitectureExplorer.astro';
+import { auctionLink, url } from '../../lib/urls';
+---
+<SiteLayout title="AuctionNow — Tooba Farooq" description="Explore Tooba Farooq’s work on AuctionNow’s catalog data pipeline, backend APIs, admin review workflows and staging delivery through interactive system diagrams.">
+  <article class="shell">
+    <header class="page-intro">
+      <a class="breadcrumb" href={`${url()}#projects`}>All work</a>
+      <p class="eyebrow">Backend systems &amp; catalog automation</p>
+      <h1>AuctionNow</h1>
+      <p class="page-subtitle">Behind the catalog.</p>
+      <p>Product data needs more than collection. It needs a path from source evidence to a catalog people can trust.</p>
+    </header>
+    <div class="auction-overview">
+      <div><p>My work spans catalog data pipelines, backend APIs, admin tooling and delivery workflows. A central concern is keeping automated collection, human review and publication clearly separated.</p><div class="inline-links"><a href={auctionLink('catalog')}>Explore collection</a><a href={auctionLink('review')}>Explore review</a><a href={auctionLink('delivery')}>Explore delivery</a></div></div>
+      <aside class="role-notes" aria-label="Contribution areas"><h2>Contribution areas</h2><p>Source-backed data collection<br/>API integration and validation<br/>Admin review and approval<br/>Staging CI/CD workflows</p></aside>
+    </div>
+    <section class="architecture-section" id="architecture" aria-labelledby="architecture-heading">
+      <h2 id="architecture-heading">How the pieces fit together.</h2>
+      <p class="architecture-intro">Choose a system, then select a stage to explore its purpose and the engineering decisions behind it.</p>
+      <ArchitectureExplorer />
+    </section>
+    <div class="project-story">
+      <section class="story-section"><h2>Evidence before publication.</h2><p>The catalog workflow keeps collected observations separate from the serving catalog. Product identity, configurations and mappings can be reviewed before an authorized decision turns evidence into a catalog update.</p></section>
+      <section class="story-section"><h2>Separate responsibilities.</h2><p>The API-based collector works through backend APIs, while database access stays with the backend. Checkpoints and request receipts support continuation and safe retries.</p><p>The standalone collector has its own packaging and pilot-validation path, separate from the application’s staging release workflow.</p></section>
+      <nav class="next-project" aria-label="More projects"><p class="eyebrow">More work</p><a href={url('projects/maalomat/')}>Maalomat</a><a href={`${url()}#projects`}>Back to all work</a></nav>
+    </div>
+  </article>
+</SiteLayout>

@@ -1,0 +1,43 @@
+---
+import '@fontsource/dm-sans/latin-400.css';
+import '@fontsource/dm-sans/latin-600.css';
+import '@fontsource-variable/newsreader/standard.css';
+import '@fontsource-variable/newsreader/standard-italic.css';
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { canonical, url } from '../lib/urls';
+import { profile } from '../data/profile';
+interface Props { title?: string; description?: string; noindex?: boolean; }
+const { title = 'Tooba Farooq — AI & Backend Engineer', description = 'Backend systems, catalog data pipelines and AI-powered tools. Explore Tooba Farooq’s engineering work, projects and experience.', noindex = false } = Astro.props;
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: profile.name, url: canonical(), sameAs: [profile.github] };
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FCF6EE" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={pageUrl} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={canonical('portrait.jpg')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(person).replace(/</g, '\u003c')} />
+  </head>
+  <body>
+    <SiteHeader />
+    <main id="main"><slot /></main>
+    <SiteFooter />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

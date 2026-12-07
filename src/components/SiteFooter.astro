@@ -1,0 +1,19 @@
+---
+import { profile } from '../data/profile';
+import { url } from '../lib/urls';
+---
+<footer class="site-footer" id="contact">
+  <div class="shell footer-inner">
+    <h2>Let’s build something useful.</h2>
+    <div class="footer-links">
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      <a href={profile.github} rel="noopener noreferrer" target="_blank">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+      <a href={url('resume.pdf')} download="Tooba_Farooq_Resume.pdf">Download résumé</a>
+    </div>
+    <div class="footer-bottom">
+      <a href={url()}>Tooba Farooq</a>
+      <span>© {new Date().getUTCFullYear()}</span>
+      <button type="button" class="theme-toggle" data-theme-toggle hidden>Dark appearance</button>
+    </div>
+  </div>
+</footer>

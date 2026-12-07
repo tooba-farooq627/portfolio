@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import SiteLayout from './SiteLayout.astro';
+import type { Project } from '../data/projects';
+import { url } from '../lib/urls';
+interface Props { project: Project; next: Project; }
+const { project, next } = Astro.props;
+---
+<SiteLayout title={`${project.title} — Tooba Farooq`} description={project.summary}>
+  <article class="shell">
+    <header class="page-intro">
+      <a class="breadcrumb" href={`${url()}#projects`}>All work</a>
+      <p class="eyebrow">{project.category}</p>
+      <h1>{project.title}</h1>
+      <p class="page-subtitle">{project.subtitle}</p>
+      <p>{project.summary}</p>
+      <p class="technology-line">{project.stack.join(' · ')}</p>
+      <div class="hero-actions"><a class="button" href={project.destination.href} target="_blank" rel="noopener noreferrer">{project.destination.label}<span class="sr-only"> (opens in a new tab)</span></a></div>
+    </header>
+    {project.cover && <Image class="project-cover" src={project.cover} alt={project.coverAlt || project.title} widths={[640, 960, 1536]} sizes="90vw" format="webp" loading="eager" />}
+    <div class="project-story">
+      {project.sections.map((section, index) => <>
+        <section class="story-section"><h2>{section.heading}</h2>{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}</section>
+        {index === 0 && <section class="story-section" aria-labelledby="workflow-heading"><h2 id="workflow-heading">The workflow</h2><p>Explore each step to see how the pieces fit together.</p><ol class="project-workflow">{project.workflow.map(step => <li><details><summary>{step.title}</summary><p>{step.description}</p></details></li>)}</ol></section>}
+      </>)}
+      <nav class="next-project" aria-label="More projects"><p class="eyebrow">Next project</p><a href={url(`projects/${next.slug}/`)}>{next.title}</a><a href={`${url()}#projects`}>Back to all work</a></nav>
+    </div>
+  </article>
+</SiteLayout>

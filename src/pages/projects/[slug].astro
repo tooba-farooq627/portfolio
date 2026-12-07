@@ -1,0 +1,9 @@
+---
+import { projects } from '../../data/projects';
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+export function getStaticPaths() {
+  return projects.map((project, index) => ({ params: { slug: project.slug }, props: { project, next: projects[(index + 1) % projects.length] } }));
+}
+const { project, next } = Astro.props;
+---
+<ProjectLayout project={project} next={next} />
