@@ -1,5 +1,7 @@
 import maalomatCover from '../assets/maalomat-cover.png';
 import asaaniCover from '../assets/asaani-cover.png';
+import { magnaticSystems } from './magnatic';
+import type { SystemView } from './systems';
 import type { ImageMetadata } from 'astro';
 
 export interface Project {
@@ -11,12 +13,27 @@ export interface Project {
   category: string;
   cover?: ImageMetadata;
   coverAlt?: string;
-  destination: { label: string; href: string };
+  destination?: { label: string; href: string };
+  architecture?: SystemView[];
+  contributions?: string[];
   workflow: { title: string; description: string }[];
   sections: { heading: string; paragraphs: string[] }[];
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'magnatic', title: 'Magnatic', subtitle: 'From an idea to an AI character’s next story.',
+    summary: 'I helped build an AI influencer content pipeline connecting trend discovery, LLM planning, reference-guided image and video generation, human review and scheduled publishing.',
+    stack: ['Python', 'ComfyUI', 'Gemini', 'Veo', 'Redis', 'Next.js'], category: 'Multimodal AI application engineering',
+    architecture: magnaticSystems,
+    contributions: ['Image and video generation workflows and fixes', 'Content scheduling and publishing integrations', 'Caption and feedback features', 'Multi-reviewer character approval', 'Prompt generation'],
+    workflow: [],
+    sections: [
+      { heading: 'One character. Many kinds of media.', paragraphs: ['A virtual influencer needs more than an image generator. Magnatic connects content planning, character references, image and video generation, review and publishing in a shared workflow.', 'Text briefs and storyboards guide generation. Reference images provide visual context for character appearance. Generated images can become starting frames for video, while the Veo workflow includes audio cues and native audio output.'] },
+      { heading: 'The engineering I contributed.', paragraphs: ['My contributions included generation workflows and video fixes, prompt generation, captions and feedback, scheduling, publishing, and multi-reviewer character approval.', 'The system integrates model services and queue-based processing with a management interface. This is multimodal AI application engineering: connecting models, media, state and human decisions into a usable product.'] },
+      { heading: 'Keeping people in the loop.', paragraphs: ['Character approval and content review give people a place to assess generated work before publishing. Feedback sits alongside generation so that a new attempt can be informed by a reviewer’s decision.', 'This is a simplified architecture based on the implementation and my contributions. The source repositories are private; the diagrams explain the workflow without exposing internal code or infrastructure.'] },
+    ],
+  },
   {
     slug: 'maalomat', title: 'Maalomat', subtitle: 'AI-assisted motherhood support',
     summary: 'Bringing guidance, community and child-growth tracking together in a maternal and child-care support application.',

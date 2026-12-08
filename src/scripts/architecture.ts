@@ -10,6 +10,7 @@ if (root) {
   const edges = root.querySelector<SVGGElement>('[data-system-edges]');
   const title = root.querySelector<HTMLElement>('[data-stage-title]');
   const description = root.querySelector<HTMLElement>('[data-stage-description]');
+  const modality = root.querySelector<HTMLElement>('[data-stage-modality]');
   const status = root.querySelector<HTMLElement>('[data-system-status]');
   if (systems.length && enhanced && fallback && graph && stages && edges && title && description && status) {
     const elements = { enhanced, fallback, graph, stages, edges, title, description, status };
@@ -57,6 +58,7 @@ if (root) {
       elements.stages.querySelectorAll<HTMLButtonElement>('[data-stage]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.stage === selected.id)));
       elements.title.textContent = selected.title;
       elements.description.textContent = selected.description;
+      if (modality) { modality.textContent = selected.modality || ''; modality.hidden = !selected.modality; }
     };
     const render = () => {
       root.querySelectorAll<HTMLButtonElement>('[data-system-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.systemView === current.id)));
@@ -66,7 +68,15 @@ if (root) {
         button.type = 'button';
         button.className = 'system-stage';
         button.dataset.stage = stage.id;
-        button.textContent = stage.title;
+        const label = document.createElement('span');
+        label.textContent = stage.title;
+        button.append(label);
+        if (stage.modality) {
+          const media = document.createElement('small');
+          media.className = 'stage-modality';
+          media.textContent = stage.modality;
+          button.append(media);
+        }
         button.style.setProperty('--column', String(index < 3 ? index + 1 : 6 - index));
         button.style.setProperty('--row', String(Math.floor(index / 3) + 1));
         button.addEventListener('click', () => {

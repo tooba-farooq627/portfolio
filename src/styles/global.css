@@ -230,3 +230,37 @@ ul,ol { padding-left:1.25rem; }
   .navigation-enhanced .site-header nav.is-open { animation:settle-in 160ms ease-out; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; animation:none!important; } }
+
+/* Magnatic: an editorial storyboard of the connected media workflow. */
+.magnatic-feature { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:2.5rem; align-items:center; padding-block:.5rem 2.5rem; margin-bottom:2rem; border-bottom:1px solid var(--rule); }
+.magnatic-feature h3 { font-family:var(--display); font-size:2.5rem; font-weight:500; margin-block:.5rem; }
+.magnatic-feature h3 a { text-decoration:none; }
+.magnatic-tagline { font-family:var(--display); font-size:1.65rem; line-height:1.2; margin-bottom:1rem; }
+.magnatic-feature > div > p:not([class]) { color:var(--secondary); font-size:1rem; }
+.magnatic-feature .text-link { display:inline-block; margin-top:1.2rem; }
+.magnatic-visual { min-width:0; border:1px solid var(--rule); border-radius:10px; background:var(--soft); padding:1.5rem; }
+.media-visual-heading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 1rem; padding-bottom:1.2rem; color:var(--secondary); font-size:.875rem; }
+.media-frames { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; align-items:start; }
+.media-frame { display:flex; flex-direction:column; text-decoration:none; border:1px solid var(--rule); border-radius:70px 70px 6px 6px; background:var(--paper); padding:1rem .65rem; min-width:0; text-align:center; }
+.media-frame svg { width:100%; height:auto; color:var(--copper); margin-bottom:1rem; }
+.media-frame span { font-size:.9375rem; font-weight:600; line-height:1.4; }
+.media-frame small { font-size:.875rem; color:var(--secondary); margin-top:.25rem; }
+.media-image { margin-top:1.5rem; }
+.media-video { margin-top:3rem; }
+.media-frame:hover { border-color:var(--copper); background:var(--paper); }
+.media-visual-caption { margin-top:1.5rem; font-family:var(--display); font-style:italic; font-size:1.2rem; line-height:1.35; }
+.page-intro + .magnatic-visual { margin-bottom:3rem; }
+.stage-modality { display:block; font-size:.875rem; color:var(--secondary); margin-top:.4rem; line-height:1.45; }
+.contribution-section ul { color:var(--secondary); }
+.contribution-section li + li { margin-top:.5rem; }
+@media(max-width:1000px) { .magnatic-feature { grid-template-columns:1fr; gap:1.5rem; } }
+@media(max-width:580px) {
+  .magnatic-visual { padding:1rem; }
+  .media-frames { gap:.5rem; }
+  .media-frame { padding:.8rem .35rem; border-radius:36px 36px 5px 5px; }
+  .media-frame span,.media-frame small { font-size:.875rem; overflow-wrap:anywhere; }
+  .media-frame svg { margin-bottom:.5rem; }
+  .media-video { margin-top:2rem; }
+  .media-image { margin-top:1rem; }
+}
+@media(prefers-reduced-motion:no-preference) { .media-frame:hover { transform:translateY(-3px); } }

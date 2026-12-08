@@ -1,20 +1,22 @@
 ---
-import { systems } from '../data/systems';
+import { systems as defaultSystems, type SystemView } from '../data/systems';
+interface Props { systems?: SystemView[]; label?: string }
+const { systems = defaultSystems, label = 'AuctionNow' } = Astro.props;
 ---
 <div class="architecture-explorer" data-architecture-explorer data-systems={JSON.stringify(systems)}>
   <div data-enhanced-explorer hidden>
-    <div class="system-views" role="group" aria-label="Choose an AuctionNow system">
+    <div class="system-views" role="group" aria-label={`Choose a ${label} system`}>
       {systems.map((system, index) => <button class="system-view" type="button" data-system-view={system.id} aria-pressed={index === 0 ? 'true' : 'false'}>{system.title}</button>)}
     </div>
     <div class="system-graph">
       <svg class="system-edges" aria-hidden="true"><defs><marker id="architecture-arrow" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10"><path d="M1 1L8 5 1 9" fill="none" stroke="var(--secondary)" stroke-linecap="round" stroke-linejoin="round" /></marker></defs><g data-system-edges /></svg>
       <div class="system-stages" role="group" aria-label="System stages" data-system-stages></div>
     </div>
-    <div class="system-detail" aria-live="polite" aria-atomic="true"><h3 data-stage-title></h3><p data-stage-description></p></div>
+    <div class="system-detail" aria-live="polite" aria-atomic="true"><p class="eyebrow" data-stage-modality hidden></p><h3 data-stage-title></h3><p data-stage-description></p></div>
     <p class="system-status" data-system-status></p>
   </div>
   <div class="system-fallback" data-explorer-fallback>
-    {systems.map((system, index) => <details open={index === 0}><summary>{system.title}</summary><ol>{system.stages.map(stage => <li><strong>{stage.title}</strong><p>{stage.description}</p></li>)}</ol><p class="system-status">{system.status}</p></details>)}
+    {systems.map((system, index) => <details open={index === 0}><summary>{system.title}</summary><ol>{system.stages.map(stage => <li><strong>{stage.title}</strong>{stage.modality && <p class="technology-line">{stage.modality}</p>}<p>{stage.description}</p></li>)}</ol><p class="system-status">{system.status}</p></details>)}
   </div>
 </div>
 <script>

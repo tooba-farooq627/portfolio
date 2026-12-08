@@ -11,7 +11,7 @@ async function walk(directory) {
 }
 const files = await walk(output);
 const pages = files.filter(file => file.endsWith('.html'));
-assert.equal(pages.length, 7, 'Expected home, four projects, AuctionNow and 404');
+assert.equal(pages.length, 8, 'Expected home, five projects, AuctionNow and 404');
 const titles = new Set();
 let checkedLinks = 0;
 for (const file of pages) {
@@ -48,6 +48,8 @@ for (const file of pages) {
     checkedLinks++;
   }
 }
+const magnatic = await readFile(join(output, 'projects/magnatic/index.html'), 'utf8');
+assert(magnatic.includes('data-explorer-fallback') && magnatic.includes('Inside multimodal generation') && magnatic.includes('My contributions'), 'Magnatic requires accessible architecture and contribution content');
 const auction = await readFile(join(output, 'work/auctionnow/index.html'), 'utf8');
 assert(auction.includes('data-explorer-fallback') && auction.includes('data-architecture-explorer'), 'Architecture requires progressive enhancement and fallback');
 assert((await readFile(join(output, 'sitemap.xml'), 'utf8')).includes('/portfolio/work/auctionnow/'), 'Sitemap must include AuctionNow');

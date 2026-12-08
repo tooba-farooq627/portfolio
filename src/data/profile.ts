@@ -30,7 +30,7 @@ export const experience = [
 ];
 
 export const capabilities = [
-  { title: 'AI & machine learning', tools: 'RAG, Whisper, PyTorch, Hugging Face, LLMs' },
+  { title: 'AI & machine learning', tools: 'ComfyUI, Gemini, Veo, RAG, Whisper, PyTorch, LLMs' },
   { title: 'Backend & data', tools: 'FastAPI, Flask, Redis, SQL, WebSockets' },
   { title: 'Languages & interfaces', tools: 'Python, C++, JavaScript, React' },
 ];

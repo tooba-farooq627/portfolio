@@ -1,4 +1,4 @@
-export interface Stage { id: string; title: string; description: string }
+export interface Stage { id: string; title: string; description: string; modality?: string }
 export interface SystemView { id: string; title: string; status: string; stages: Stage[] }
 export const systems: SystemView[] = [
   {
