@@ -1,3 +1,14 @@
+import discover from '@phosphor-icons/core/assets/regular/magnifying-glass.svg?raw';
+import plan from '@phosphor-icons/core/assets/regular/text-aa.svg?raw';
+import image from '@phosphor-icons/core/assets/regular/image.svg?raw';
+import review from '@phosphor-icons/core/assets/regular/check-circle.svg?raw';
+import publish from '@phosphor-icons/core/assets/regular/calendar-check.svg?raw';
+import history from '@phosphor-icons/core/assets/regular/chart-line-up.svg?raw';
+import references from '@phosphor-icons/core/assets/regular/user-focus.svg?raw';
+import storyboard from '@phosphor-icons/core/assets/regular/squares-four.svg?raw';
+import video from '@phosphor-icons/core/assets/regular/film-strip.svg?raw';
+import audio from '@phosphor-icons/core/assets/regular/waveform.svg?raw';
+const stageIcons: Record<string, string> = { discover, plan, image, review, publish, history, references, storyboard, video, audio };
 import type { SystemView } from '../data/systems';
 
 const root = document.querySelector<HTMLElement>('[data-architecture-explorer]');
@@ -68,6 +79,13 @@ if (root) {
         button.type = 'button';
         button.className = 'system-stage';
         button.dataset.stage = stage.id;
+        if (stage.icon && stageIcons[stage.icon]) {
+          const icon = document.createElement('span');
+          icon.className = 'stage-icon';
+          icon.setAttribute('aria-hidden', 'true');
+          icon.innerHTML = stageIcons[stage.icon];
+          button.append(icon);
+        }
         const label = document.createElement('span');
         label.textContent = stage.title;
         button.append(label);

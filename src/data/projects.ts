@@ -1,4 +1,5 @@
 import maalomatCover from '../assets/maalomat-cover.png';
+import magnaticCover from '../assets/magnatic-cover.png';
 import asaaniCover from '../assets/asaani-cover.png';
 import { magnaticSystems } from './magnatic';
 import type { SystemView } from './systems';
@@ -22,9 +23,10 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: 'magnatic', title: 'Magnatic', subtitle: 'From an idea to an AI character’s next story.',
+    slug: 'magnatic', title: 'Magnatic', subtitle: 'AI influencer content pipeline',
     summary: 'I helped build an AI influencer content pipeline connecting trend discovery, LLM planning, reference-guided image and video generation, human review and scheduled publishing.',
     stack: ['Python', 'ComfyUI', 'Gemini', 'Veo', 'Redis', 'Next.js'], category: 'Multimodal AI application engineering',
+    cover: magnaticCover, coverAlt: 'Paper-cut illustration of a character portrait, film frames and flowing sound waves in copper and caramel',
     architecture: magnaticSystems,
     contributions: ['Image and video generation workflows and fixes', 'Content scheduling and publishing integrations', 'Caption and feedback features', 'Multi-reviewer character approval', 'Prompt generation'],
     workflow: [],

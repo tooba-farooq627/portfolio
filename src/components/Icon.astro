@@ -3,7 +3,11 @@ import database from '@phosphor-icons/core/assets/regular/database.svg?raw';
 import review from '@phosphor-icons/core/assets/regular/file-magnifying-glass.svg?raw';
 import approve from '@phosphor-icons/core/assets/regular/check-circle.svg?raw';
 import connector from '@phosphor-icons/core/assets/regular/arrow-right.svg?raw';
-const icons = { database, review, approve, connector };
+import text from '@phosphor-icons/core/assets/regular/text-aa.svg?raw';
+import picture from '@phosphor-icons/core/assets/regular/image.svg?raw';
+import film from '@phosphor-icons/core/assets/regular/film-strip.svg?raw';
+import audio from '@phosphor-icons/core/assets/regular/waveform.svg?raw';
+const icons = { database, review, approve, connector, text, picture, film, audio };
 interface Props { name: keyof typeof icons }
 const { name } = Astro.props;
 ---

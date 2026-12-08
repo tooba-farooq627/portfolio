@@ -1,13 +1,12 @@
 ---
+import Icon from './Icon.astro';
+import { magnaticMedia } from '../data/magnatic';
 import { url } from '../lib/urls';
 const stage = (id: string) => `${url('projects/magnatic/')}?view=multimodal&stage=${id}#architecture`;
 ---
-<div class="magnatic-visual" aria-label="Explore Magnatic’s media generation workflow">
-  <div class="media-visual-heading"><span>Magnatic / Creative pipeline</span><span>Text · Image · Video · Audio</span></div>
-  <div class="media-frames">
-    <a class="media-frame media-reference" href={stage('references')}><svg viewBox="0 0 160 112" fill="none" aria-hidden="true"><rect x="38" y="7" width="84" height="99" rx="42" stroke="currentColor"/><circle cx="80" cy="44" r="18" fill="currentColor" opacity=".35"/><path d="M48 100C48 57 112 57 112 100" fill="currentColor" opacity=".35"/><path d="M20 19H29M20 19V28M140 19H131M140 19V28M20 94H29M20 94V85M140 94H131M140 94V85" stroke="currentColor"/></svg><span>Character reference</span><small>Visual context</small></a>
-    <a class="media-frame media-image" href={stage('image')}><svg viewBox="0 0 160 112" fill="none" aria-hidden="true"><rect x="23" y="14" width="114" height="84" rx="5" stroke="currentColor"/><circle cx="108" cy="38" r="10" fill="currentColor" opacity=".6"/><path d="M24 87L62 47L89 77L105 60L136 93" fill="currentColor" opacity=".3"/><path d="M40 105H120" stroke="currentColor"/></svg><span>Generated image</span><small>Prompt + reference</small></a>
-    <a class="media-frame media-video" href={stage('video')}><svg viewBox="0 0 160 112" fill="none" aria-hidden="true"><rect x="18" y="14" width="124" height="69" rx="5" stroke="currentColor"/><path d="M68 30L96 48L68 66V30Z" fill="currentColor" opacity=".65"/><path d="M24 98V102M33 94V106M42 90V110M51 95V105M60 88V112M69 93V107M78 97V103M87 92V108M96 88V112M105 94V106M114 96V104M123 91V109M132 96V104" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Video + audio</span><small>Motion + sound cues</small></a>
+<section class="magnatic-media" aria-labelledby="media-heading">
+  <div class="media-section-heading"><div><p class="eyebrow">The creative ingredients</p><h2 id="media-heading">A story, in four forms.</h2></div><p>Each medium brings something different. Select one to see where it fits in the generation workflow.</p></div>
+  <div class="modality-grid">
+    {magnaticMedia.map(media => <a class:list={["modality-card", `modality-${media.title.toLowerCase()}`]} href={stage(media.stage)}><div class="modality-art" aria-hidden="true"><span class="modality-orbit"></span><Icon name={media.icon} /></div><span class="modality-name">{media.title}</span><h3>{media.subtitle}</h3><p>{media.description}</p><span class="modality-link">Explore {media.title.toLowerCase()}</span></a>)}
   </div>
-  <p class="media-visual-caption">A connected workflow, with human review before publishing.</p>
-</div>
+</section>

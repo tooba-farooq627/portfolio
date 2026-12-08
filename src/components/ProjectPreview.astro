@@ -7,7 +7,7 @@ const { project } = Astro.props;
 const href = url(`projects/${project.slug}/`);
 ---
 <article class="project-preview">
-  {project.cover && <a class="cover-link" href={href} aria-label={`Explore ${project.title}`}><Image src={project.cover} alt={project.coverAlt || project.title} widths={[480, 768, 1200]} sizes="(max-width: 580px) 90vw, 45vw" format="webp" loading="lazy" /></a>}
+  {project.cover && <a class="cover-link" href={href} aria-label={`Explore ${project.title}`}><Image src={project.cover} alt={project.coverAlt || project.title} widths={[480, 768, 1200]} sizes="(max-width: 580px) 90vw, (max-width: 1000px) 45vw, 30vw" format="webp" loading="lazy" />{project.slug === 'magnatic' && <span class="cover-wordmark" aria-hidden="true">Magnatic</span>}</a>}
   <h3><a href={href}>{project.subtitle}</a></h3>
   <p class="technology-line">{project.stack.slice(0, 3).join(' · ')}</p>
   <a class="text-link" href={href}>Read project<span class="sr-only">: {project.title}</span></a>
